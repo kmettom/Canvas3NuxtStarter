@@ -2,7 +2,6 @@
 const props = defineProps({
   progressPercent: {
     type: Number,
-    required: true,
     default: 10,
   },
 });

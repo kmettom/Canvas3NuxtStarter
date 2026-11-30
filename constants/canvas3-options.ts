@@ -91,18 +91,9 @@ export const Canvas3Options = {
       resolution: 256,
       substeps: 2,
     },
-    // soft fading stroke - low resolution is enough, FADE in the shader is per step, so keep substeps at 1
     trail: {
       fragmentShader: trailSimulation,
       resolution: 128,
-    },
-  },
-  activateMeshOptions: {
-    image: {
-      uAniInImage: { value: 0, duration: 1, ease: "power1.inOut" },
-    },
-    text: {
-      uAniInText: { value: 0, duration: 1.5, ease: "power2.out" },
     },
   },
   canvasElement: {
@@ -114,5 +105,3 @@ export const Canvas3Options = {
   mouseTrackingEnabled: true,
   trackFps: true,
 };
-
-// export default CanvasOptionDefaults = CanvasOptions;
