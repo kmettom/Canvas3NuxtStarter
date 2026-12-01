@@ -1,7 +1,24 @@
 import { defineNuxtConfig } from "nuxt/config";
 import glsl from "vite-plugin-glsl";
 
+const GTM_ID = "GTM-52T2H7FX";
+
 export default defineNuxtConfig({
+  app: {
+    head: {
+      script: [
+        {
+          src: `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`,
+          async: true,
+        },
+        {
+          innerHTML: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+        },
+      ],
+    },
+  },
   runtimeConfig: {
     alchemyToken: "nNWb6lDNz47nmopBgKXeO", // overridden by NUXT_ALCHEMY_TOKEN env var
     public: {
