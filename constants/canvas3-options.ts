@@ -33,6 +33,10 @@ export const Canvas3Options = {
     atlas: "/fonts/PPFormula-CondensedBlack.png",
     color: "#f5f5f5",
   },
+  smoothScroll: {
+    lerp: 0.25,
+    touchLerp: 0.95,
+  },
   shaders: {
     scroll: {
       fragmentShader: scrollFragment,
