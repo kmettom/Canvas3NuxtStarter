@@ -1,5 +1,5 @@
 varying vec2 vUv;
-uniform float uScrollSpeed;
+uniform float uScrollSpeedLerped;
 
 
 void main() {

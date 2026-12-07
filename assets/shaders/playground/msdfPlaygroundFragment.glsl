@@ -1,6 +1,6 @@
 uniform sampler2D tDiffuse;
 varying vec2 vUv;
-uniform float uScrollSpeed; // 0–1 from JS
+uniform float uScrollSpeedLerped; // 0–1 from JS
 
 void main(){
     vec2 newUV = vUv;
@@ -9,7 +9,7 @@ void main(){
     float area = smoothstep(0.9, 0.0, distFromEdge);
     area = pow(area, 8.0);
 
-    float scrollIntensity = 0.05 * uScrollSpeed;
+    float scrollIntensity = 0.05 * uScrollSpeedLerped;
     float finalIntensity = 0.02 + scrollIntensity;
     newUV.x -= (vUv.x - 0.5) * finalIntensity * area;
 

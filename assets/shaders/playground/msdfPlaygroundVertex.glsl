@@ -1,6 +1,4 @@
 varying vec2 vUv;
-uniform float uScrollSpeed;
-
 
 void main() {
     vec3 newposition = position;

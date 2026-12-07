@@ -21,7 +21,7 @@ uniform float uTextAniIn;       // 0 -> 1 animate in
 uniform float uSweepAngle;
 uniform vec2 uMouse;            // viewport 0..1, y from the top (set by Canvas3)
 uniform float uDevicePixelRatio;
-uniform float uScrollSpeed;     // 0..1 (set by Canvas3)
+uniform float uScrollSpeedLerped;     // 0..1 (set by Canvas3)
 
 // Trail simulation (canvas3-options simulations.trail) - set by Canvas3, declaring them turns the simulation on
 // r = trail intensity 0..1, gb = cursor direction there (screen space)
@@ -51,7 +51,7 @@ const float CURSOR_RADIUS_PX = 75.0; // CSS px
 const float CURSOR_FALLOFF = 1.0;     // > 1 = tighter center, < 1 = wider low area
 
 // Edge - near the top / bottom of the screen the text dissolves like at the cursor (cells down to INTENSITY_RANGE.x,
-// which blanks them) and is pulled towards the edge. Both get stronger with uScrollSpeed (0 = SLOW, 1 = FAST).
+// which blanks them) and is pulled towards the edge. Both get stronger with uScrollSpeedLerped (0 = SLOW, 1 = FAST).
 const float EDGE_SIZE_SLOW = 0.15;       // zone from the top and from the bottom, fraction of the viewport height
 const float EDGE_SIZE_FAST = 1.0;
 const float EDGE_FALLOFF = 5.0;          // > 1 = only right at the edge, < 1 = wider dissolved area
@@ -217,8 +217,8 @@ void main() {
     // top / bottom screen edge, the zone grows with the scroll speed
     // (not scaled by aniIn - text that is still revealing at the edge dissolves too)
     vec2 viewportCss = max(uViewport, vec2(1.0));
-    float scrollSpeed = clamp(uScrollSpeed, 0.0, 1.0);
-    float edgeSizePx = mix(EDGE_SIZE_SLOW, EDGE_SIZE_FAST, scrollSpeed) * viewportCss.y;
+    float scrollSpeedEdge = uScrollSpeedLerped * 0.5;
+    float edgeSizePx = mix(EDGE_SIZE_SLOW, EDGE_SIZE_FAST, scrollSpeedEdge) * viewportCss.y;
     float edgeY = fragCss.y > viewportCss.y * 0.5 ? viewportCss.y : 0.0; // nearest edge - gl_FragCoord y goes up
     float edgeDist = abs(edgeY - fragCss.y);
     edgeAmount = pow(1.0 - smoothstep(0.0, edgeSizePx, edgeDist), EDGE_FALLOFF);
@@ -258,7 +258,8 @@ void main() {
     pull += trailPull;
     // edge: straight towards the nearest top / bottom edge, 0 at the edge and at the zone end, stronger when scrolling fast
     vec2 edgePull = vec2(0.0, (edgeY - fragCss.y) * EDGE_PULL * edgeAmount);
-    float edgePullMax = mix(EDGE_PULL_MAX_PX_SLOW, EDGE_PULL_MAX_PX_FAST, scrollSpeed);
+    float scrollSpeedPull = uScrollSpeedLerped * 0.015;
+    float edgePullMax = mix(EDGE_PULL_MAX_PX_SLOW, EDGE_PULL_MAX_PX_FAST, scrollSpeedPull);
     float edgePullLen = length(edgePull);
     if (edgePullLen > edgePullMax) edgePull *= edgePullMax / edgePullLen;
     pull += edgePull;
