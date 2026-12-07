@@ -70,10 +70,20 @@ html {
 });
 
 const navigationStore = useNavigationStore();
+const displayStore = useDisplayStore();
 
 const Canvas3OptionsComputed = computed(() => {
   return {
     ...Canvas3Options,
+    isMobile: displayStore.isMobile ?? Canvas3Options.isMobile,
+    prefersReducedMotion: displayStore.prefersReducedMotion,
+    smoothScroll: {
+      ...Canvas3Options.smoothScroll,
+      nativeScroll:
+        displayStore.isMobile || displayStore.prefersReducedMotion
+          ? true
+          : Canvas3Options.smoothScroll.nativeScroll,
+    },
     canvasElement: { zIndex: navigationStore.canvas3zIndex },
   };
 });
@@ -82,7 +92,6 @@ const layout = "canvas3";
 
 const welcomeInit = ref(false);
 
-const displayStore = useDisplayStore();
 const animationAssets = useAnimationAssets();
 
 const onCanvas3Ready = () => {

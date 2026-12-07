@@ -33,9 +33,19 @@ export const Canvas3Options = {
     atlas: "/fonts/PPFormula-CondensedBlack.png",
     color: "#f5f5f5",
   },
+  canvasElement: {
+    zIndex: -1,
+  },
+  prefersReducedMotion: false,
+  isMobile: false,
+  disabled: false,
+  ticker: "gsap",
+  mouseTrackingEnabled: true,
+  trackFps: true,
   smoothScroll: {
     lerp: 0.25,
     touchLerp: 0.95,
+    nativeScroll: false,
   },
   shaders: {
     scroll: {
@@ -100,12 +110,4 @@ export const Canvas3Options = {
       resolution: 128,
     },
   },
-  canvasElement: {
-    zIndex: -1,
-  },
-  prefersReducedMotion: false,
-  isMobile: false,
-  disabled: false,
-  mouseTrackingEnabled: true,
-  trackFps: true,
 };
