@@ -18,6 +18,6 @@ export default {
 <style lang="scss" scoped>
 .section-container {
   max-width: 1248px;
-  margin: 0 auto;
+  margin: 105px auto;
 }
 </style>

@@ -112,10 +112,6 @@ const splitLineAnimation = (item: HTMLElement) => {
   position: relative;
   color: var(--light-color);
   //background-color: var(--light-color);
-  padding: 30vh 0 7vh;
-  @include respond-width($w-xs) {
-    padding: 35vh 0 12vh;
-  }
 }
 .canvas-text-spacing {
   padding-left: 20px;
