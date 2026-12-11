@@ -1,7 +1,13 @@
 <template>
   <div ref="heroRef" class="hero-section-wrapper">
     <Container additional-class="hero-section">
-      <h1 class="heading-1 hero-title hero-animate">Canvas3</h1>
+      <h1 class="heading-1 hero-title" aria-label="Canvas3">
+        <span
+          v-canvas3-text="{ shaderName: 'textBlur', uniforms: titleUniforms }"
+          class="hero-title-text"
+          >CANVAS3</span
+        >
+      </h1>
 
       <p class="hero-summary hero-animate">
         Canvas3 is a Nuxt module for WebGL animation. Add scroll, hover and
@@ -71,13 +77,27 @@ const copyInstall = async () => {
   }
 };
 
-const heroSectionAnimation = () => {
-  const els = heroRef.value?.querySelectorAll(".hero-animate");
-  if (!els?.length) return;
+const titleIn = ref(false);
+let titleTimeout: ReturnType<typeof setTimeout> | undefined;
+const titleUniforms = computed(() => ({
+  uAniInText: {
+    value: titleIn.value ? 1 : 0,
+    duration: 2,
+    ease: "power1.out",
+  },
+}));
 
+const heroSectionAnimation = () => {
   const delay = navigationStore.webFirstLoadDone
     ? pageTransition.setup.duration * 2.5
     : 0.1;
+
+  titleTimeout = setTimeout(() => {
+    titleIn.value = true;
+  }, delay * 1000);
+
+  const els = heroRef.value?.querySelectorAll(".hero-animate");
+  if (!els?.length) return;
 
   gsap.from(els, {
     opacity: 0,
@@ -93,7 +113,10 @@ onMounted(() => {
   heroSectionAnimation();
 });
 
-onBeforeUnmount(() => clearTimeout(copiedTimeout));
+onBeforeUnmount(() => {
+  clearTimeout(copiedTimeout);
+  clearTimeout(titleTimeout);
+});
 </script>
 
 <style lang="scss" scoped>
@@ -110,15 +133,21 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout));
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 120px 20px;
+  padding: 150px 20px 75px;
   text-align: center;
   color: var(--light-color);
   box-sizing: border-box;
 }
 
 .hero-title {
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  opacity: 0;
+  color: var(--light-color);
+  font-size: 300px;
+}
+
+// the MSDF mesh draws the glyphs; Canvas3 makes this HTML text transparent once the mesh is added
+.hero-title-text {
+  display: inline-block;
 }
 
 .hero-summary {

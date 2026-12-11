@@ -4,25 +4,13 @@
       <div class="">
         <div class="contact-line">
           <div class="heading-1">
-            <span
-              v-canvas3-scroll-action="{
-                activeRange: 0.99,
-                activateOnce: true,
-              }"
-            >
-              <!--              <Canvas3Text :theme="'light'"> GET </Canvas3Text>-->
-              GET
-              <span
-                v-canvas3-scroll-action="{
-                  activeRange: 0.99,
-                  activateOnce: true,
-                }"
-                class="canvas-text-spacing"
-              >
-                <!--                <Canvas3Text :theme="'light'"> IN </Canvas3Text>-->
-                IN
-              </span>
-            </span>
+            <CanvasHeadline text="GET" :active-range="0.99" />
+            <CanvasHeadline
+              text="IN"
+              :active-range="0.99"
+              :delay="0.15"
+              class="canvas-text-spacing"
+            />
           </div>
           <div
             v-canvas3-scroll-action="{
@@ -82,15 +70,7 @@
             </div>
           </div>
           <div class="heading-1">
-            <span
-              v-canvas3-scroll-action="{
-                activeRange: 0.99,
-                activateOnce: true,
-              }"
-            >
-              <!--              <Canvas3Text :theme="'light'"> TOUCH </Canvas3Text>-->
-              TOUCH
-            </span>
+            <CanvasHeadline text="TOUCH" :active-range="0.99" :delay="0.3" />
           </div>
         </div>
       </div>
@@ -102,6 +82,7 @@
 import Container from "~/components/common/Container.vue";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
+import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
 
 import type { ScrollActionBinding } from "@canvas3/nuxt";
 

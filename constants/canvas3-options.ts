@@ -12,6 +12,8 @@ import TextCRTBWVertex from "~/assets/shaders/TextCRTBWVertex.glsl";
 import TextCRTBWFragment from "~/assets/shaders/TextCRTBWFragment.glsl";
 import TextCRTGFragment from "~/assets/shaders/TextCRTGFragment.glsl";
 import TextCRTGVertex from "~/assets/shaders/TextCRTGVertex.glsl";
+import TextBlurFragment from "~/assets/shaders/TextBlurFragment.glsl";
+import TextBlurVertex from "~/assets/shaders/TextBlurVertex.glsl";
 import example0Fragment from "~/assets/shaders/examples/example0Fragment.glsl";
 import example0Vertex from "~/assets/shaders/examples/example0Vertex.glsl";
 import example1Fragment from "~/assets/shaders/examples/example1Fragment.glsl";
@@ -73,6 +75,11 @@ export const Canvas3Options = {
     textCRTG: {
       textFragment: TextCRTGFragment,
       textVertex: TextCRTGVertex,
+    },
+    // hero title: blur-in reveal (uAniInText 0 -> 1) + erased by the cursor trail simulation
+    textBlur: {
+      textFragment: TextBlurFragment,
+      textVertex: TextBlurVertex,
     },
     example0: {
       fragmentShader: example0Fragment,

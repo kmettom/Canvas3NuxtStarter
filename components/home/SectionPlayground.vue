@@ -2,12 +2,7 @@
   <div class="playground-section">
     <Container>
       <h2 class="heading-2">
-        <span
-          v-canvas3-scroll-action="{ activeRange: 0.9, activateOnce: true }"
-        >
-          <!--          <Canvas3Text :theme="'light'"> EXAMPLES </Canvas3Text>-->
-          Playground
-        </span>
+        <CanvasHeadline text="Playground" />
         <span class="eye-icon" :class="eyeIconShow ? 'show' : ''"> 👀</span>
       </h2>
       <NuxtLink
@@ -51,6 +46,7 @@
 
 <script setup lang="ts">
 import Container from "~/components/common/Container.vue";
+import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
 // import { useAnimationAssets } from "~/stores/animationAssets";
 
 // const animationAssets = useAnimationAssets();
