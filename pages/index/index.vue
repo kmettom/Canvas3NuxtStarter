@@ -7,19 +7,28 @@
     >
       <SectionHero />
     </div>
-    <div
-      v-canvas3-scroll-action="setSectionActivationOptions('about', false)"
-      class="page-section"
-      data-nav-id="about"
-    >
-      <SectionAbout />
-    </div>
+    <!--    <div-->
+    <!--      v-canvas3-scroll-action="setSectionActivationOptions('about', false)"-->
+    <!--      class="page-section"-->
+    <!--      data-nav-id="about"-->
+    <!--    >-->
+    <!--      <SectionAbout />-->
+    <!--    </div>-->
     <div
       v-canvas3-scroll-action="setSectionActivationOptions('examples', false)"
       class="page-section"
       data-nav-id="examples"
     >
       <SectionExamples />
+    </div>
+    <div
+      v-canvas3-scroll-action="
+        setSectionActivationOptions('performance', false)
+      "
+      class="page-section"
+      data-nav-id="performance"
+    >
+      <SectionPerformance />
     </div>
     <div
       v-canvas3-scroll-action="setSectionActivationOptions('playground', true)"
@@ -55,6 +64,7 @@ import SectionAbout from "~/components/home/SectionAbout.vue";
 import SectionContact from "~/components/home/SectionContact.vue";
 import Footer from "~/components/common/Footer.vue";
 import SectionPlayground from "~/components/home/SectionPlayground.vue";
+import SectionPerformance from "~/components/home/SectionPerformance.vue";
 // import SectionSupport from "~/components/home/SectionSupport.vue";
 
 const navigationStore = useNavigationStore();

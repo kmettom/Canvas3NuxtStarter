@@ -11,8 +11,9 @@ export const useNavigationStore = defineStore("navigationStore", {
     webFirstLoadDone: false,
     navigationItems: [
       { name: "Home", id: "home" },
-      { name: "About", id: "about" },
+      // { name: "About", id: "about" },
       { name: "Examples", id: "examples" },
+      { name: "Performance", id: "performance" },
       { name: "Playground", id: "playground" },
       // { name: "Support", id: "support" },
       { name: "Contact", id: "contact" },

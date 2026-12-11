@@ -2,8 +2,7 @@
   <div class="">
     <Container>
       <h2 class="heading-2">
-        <!--        v-canvas3-scroll-action="{ activeRange: 0.9, activateOnce: true }"-->
-        <span> EXAMPLES </span>
+        <CanvasHeadline text="EXAMPLES" />
       </h2>
       <div>
         <div class="examples-row">
@@ -157,6 +156,7 @@
 <script setup lang="ts">
 import Container from "~/components/common/Container.vue";
 import CodeSnippet from "~/components/common/CodeSnippet.vue";
+import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
 import gsap from "gsap";
 import type { ScrollActionBinding } from "@canvas3/nuxt";
 import { useAnimationAssets } from "~/stores/animationAssets";
@@ -280,7 +280,7 @@ const example4InnerOptions = {
 }
 
 .example-row-second {
-  padding-top: 75px;
+  padding-top: 125px;
 }
 
 .example-wrapper {

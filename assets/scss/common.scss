@@ -142,7 +142,7 @@ $w-xxs: 450px; // mobile resolution
 
 .heading-1 {
   @include header-font;
-  font-size: 190px;
+  font-size: 220px;
   line-height: 100%;
   @include respond-width($w-m-s) {
     font-size: 175px;
@@ -160,7 +160,7 @@ $w-xxs: 450px; // mobile resolution
 
 .heading-2 {
   @include header-font;
-  font-size: 140px;
+  font-size: 175px;
   line-height: 100%;
   @include respond-width($w-m-s) {
     font-size: 145px;
