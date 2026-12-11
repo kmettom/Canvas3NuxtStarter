@@ -93,7 +93,7 @@ const statsAniCallback = (item: ScrollActionBinding) => {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
   @include respond-width($w-s) {
     grid-template-columns: 1fr;
     gap: 16px;
