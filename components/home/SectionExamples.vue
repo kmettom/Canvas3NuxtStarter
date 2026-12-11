@@ -148,6 +148,41 @@
             </div>
           </div>
         </div>
+        <div class="example-row-msdf">
+          <h3 class="body-l heading-example">MSDF text with v-canvas3-text</h3>
+          <p class="example-txt msdf-description">
+            Text is drawn in WebGL from a multi-channel signed distance field
+            (MSDF) font atlas. Each glyph stores its distance to the outline in
+            the red, green and blue channels, so edges and sharp corners stay
+            crisp at any size, and the shader can reshape every letter. The
+            directive reads the element's font, size and layout from CSS.
+          </p>
+          <div class="msdf-example-row">
+            <div
+              v-canvas3-scroll-action="exampleMsdfScrollOptions"
+              class="msdf-example"
+            >
+              <div
+                v-canvas3-text="{
+                  shaderName: 'textCRTG',
+                  uniforms: {
+                    uTextAniIn: {
+                      value: exampleMsdfActive ? 1 : 0,
+                      duration: 1.35,
+                      ease: 'linear',
+                    },
+                    uSweepAngle: { value: 270 },
+                  },
+                }"
+                style="color: transparent"
+                class="msdf-example-text"
+              >
+                MSDF
+              </div>
+            </div>
+            <CodeSnippet :code="codeExampleMsdf" class="msdf-example-code" />
+          </div>
+        </div>
       </div>
     </Container>
   </div>
@@ -227,6 +262,34 @@ const codeExample5 = `
     },
   }"
 `;
+
+const codeExampleMsdf = `
+  <div
+    v-canvas3-text="{
+      shaderName: 'textCRTG',
+      uniforms: {
+        uTextAniIn: {
+          value: textActive ? 1 : 0,
+          duration: 1.35,
+          ease: 'linear',
+        },
+        uSweepAngle: { value: 270 },
+      },
+    }"
+  >
+    MSDF
+  </div>
+`;
+
+const exampleMsdfActive = ref(false);
+
+const exampleMsdfScrollOptions = {
+  activeRange: 0.8,
+  activateOnce: true,
+  activateCallback: () => {
+    exampleMsdfActive.value = true;
+  },
+};
 
 const ex2ImageUniforms = computed(() => {
   return {
@@ -314,6 +377,66 @@ const example4InnerOptions = {
   bottom: 2px;
   left: 0;
   border-bottom: 5px solid var(--light-color);
+}
+
+.example-row-msdf {
+  padding: 50px 15px 0;
+  @include respond-width($w-m-s) {
+    padding: 50px 5px 0;
+  }
+}
+
+.msdf-description {
+  max-width: 720px;
+}
+
+// MSDF text and its code snippet side by side, stacked on mobile
+.msdf-example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 20px 0 40px;
+  @include respond-width($w-s) {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.msdf-example {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  @include respond-width($w-s) {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.msdf-example-code {
+  flex: 0 0 375px;
+  @include respond-width($w-s) {
+    flex: 0 0 auto;
+  }
+}
+
+.msdf-example-text {
+  @include header-font;
+  display: inline-block;
+  font-size: 420px;
+  line-height: 95%;
+  @include respond-width($w-m) {
+    font-size: 340px;
+  }
+  @include respond-width($w-m-s) {
+    font-size: 280px;
+  }
+  @include respond-width($w-s) {
+    font-size: 300px;
+  }
+  @include respond-width($w-xs) {
+    font-size: 145px;
+  }
 }
 
 .example-activate-txt {
