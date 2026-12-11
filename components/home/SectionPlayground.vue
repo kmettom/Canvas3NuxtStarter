@@ -1,45 +1,17 @@
 <template>
   <div class="playground-section">
-    <Container>
-      <h2 class="heading-2">
-        <CanvasHeadline text="Playground" />
-        <span class="eye-icon" :class="eyeIconShow ? 'show' : ''"> 👀</span>
+    <Container additional-class="playground-container">
+      <h2 class="heading-2 playground-title">
+        <CanvasHeadline text="PLAYGROUND" />
       </h2>
-      <NuxtLink
-        class="playground-link"
-        href="/playground"
-        @mouseenter="
-          eyeIconShow = false;
-          ethBlockImageAniIn = true;
-        "
-        @mouseleave="
-          eyeIconShow = false;
-          ethBlockImageAniIn = false;
-        "
-      >
-        <div class="playground-link-txt">
-          Enter playground with more examples and experiments 👉
-        </div>
+
+      <p class="playground-summary">
+        More examples and experiments, each on its own page.
+      </p>
+
+      <NuxtLink class="playground-btn" to="/playground">
+        Enter playground
       </NuxtLink>
-      <!--      <img-->
-      <!--        v-canvas3-image="{-->
-      <!--          uniforms: {-->
-      <!--            uTransition: {-->
-      <!--              value: ethBlockImageAniIn ? 1 : 0,-->
-      <!--              duration: ethBlockImageAniIn ? 0.35 : 0.15,-->
-      <!--              ease: 'linear',-->
-      <!--            },-->
-      <!--            uTextureMaskNoise: { value: animationAssets.getTextureMaskNoise() },-->
-      <!--            uTexturePrevious: {-->
-      <!--              value: animationAssets.getTextureDefaultBlack(),-->
-      <!--            },-->
-      <!--          },-->
-      <!--          shaderName: 'example0',-->
-      <!--        }"-->
-      <!--        :src="`/images/04.webp`"-->
-      <!--        alt=""-->
-      <!--        class="play-block-image"-->
-      <!--      />-->
     </Container>
   </div>
 </template>
@@ -47,46 +19,64 @@
 <script setup lang="ts">
 import Container from "~/components/common/Container.vue";
 import CanvasHeadline from "~/components/common/CanvasHeadline.vue";
-// import { useAnimationAssets } from "~/stores/animationAssets";
-
-// const animationAssets = useAnimationAssets();
-
-const eyeIconShow = ref(false);
-const ethBlockImageAniIn = ref(false);
 </script>
 
 <style lang="scss" scoped>
 .playground-section {
   position: relative;
-  min-height: 500px;
+  padding: 120px 0 140px;
+  @include respond-width($w-s) {
+    padding: 80px 0 100px;
+  }
 }
-.playground-link {
-  padding: 30px 30px 30px 0;
-  display: block;
-  position: relative;
-  color: inherit;
+
+.playground-container {
+  padding: 0 20px;
+  box-sizing: border-box;
+  color: var(--light-color);
+}
+
+.playground-title {
+  color: var(--light-color);
+}
+
+.playground-summary {
+  @include body-font;
+  max-width: 540px;
+  margin-top: 36px;
+  font-size: 18px;
+  line-height: 150%;
+  color: color-mix(in srgb, var(--light-color) 65%, var(--dark-color));
+  @include respond-width($w-s) {
+    margin-top: 28px;
+    font-size: 16px;
+  }
+}
+
+.playground-btn {
+  @include body-font-bold;
+  display: inline-block;
+  margin-top: 36px;
+  padding: 13px 26px;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--dark-color);
+  background-color: var(--light-color);
+  border: 1.5px solid var(--light-color);
+  border-radius: 999px;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+
   &:hover {
-    //text-decoration: none;
+    background-color: transparent;
+    color: var(--light-color);
   }
-}
 
-.eye-icon {
-  position: relative;
-  transition: ease all 0.3s;
-  opacity: 0;
-  &.show {
-    opacity: 1;
+  &:focus-visible {
+    outline: 2px solid var(--light-color);
+    outline-offset: 3px;
   }
-}
-
-.heading-2 {
-  padding-top: 50px;
-  padding-bottom: 20px;
-}
-.play-block-image {
-  position: absolute;
-  bottom: 150px;
-  left: 35%;
-  z-index: -1;
 }
 </style>

@@ -15,20 +15,20 @@
       </p>
 
       <div class="hero-actions hero-animate">
-        <button
-          type="button"
-          class="hero-btn hero-btn-primary"
-          @click="goToSection('about')"
-        >
-          Get started
-        </button>
-        <button
-          type="button"
-          class="hero-btn hero-btn-secondary"
-          @click="goToSection('examples')"
-        >
-          See examples
-        </button>
+        <!--        <button-->
+        <!--          type="button"-->
+        <!--          class="hero-btn hero-btn-primary"-->
+        <!--          @click="goToSection('about')"-->
+        <!--        >-->
+        <!--          Get started-->
+        <!--        </button>-->
+        <!--        <button-->
+        <!--          type="button"-->
+        <!--          class="hero-btn hero-btn-secondary"-->
+        <!--          @click="goToSection('examples')"-->
+        <!--        >-->
+        <!--          See examples-->
+        <!--        </button>-->
       </div>
 
       <div class="hero-install hero-animate">
@@ -133,7 +133,7 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 150px 20px 75px;
+  padding: 150px 20px 125px;
   text-align: center;
   color: var(--light-color);
   box-sizing: border-box;

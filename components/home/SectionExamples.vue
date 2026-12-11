@@ -280,7 +280,7 @@ const example4InnerOptions = {
 }
 
 .example-row-second {
-  padding-top: 75px;
+  padding-top: 125px;
 }
 
 .example-wrapper {
