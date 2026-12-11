@@ -56,12 +56,12 @@ const installCommand = "npm i @canvas3/nuxt three gsap";
 const heroRef = ref<HTMLElement | null>(null);
 const navigationStore = useNavigationStore();
 
-const goToSection = (sectionId: string) => {
-  Canvas3.scrollToElBySelector(
-    `.page-section[data-nav-id="${sectionId}"]`,
-    0.75,
-  );
-};
+// const goToSection = (sectionId: string) => {
+//   Canvas3.scrollToElBySelector(
+//     `.page-section[data-nav-id="${sectionId}"]`,
+//     0.75,
+//   );
+// };
 
 const copied = ref(false);
 let copiedTimeout: ReturnType<typeof setTimeout> | undefined;

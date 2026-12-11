@@ -14,6 +14,7 @@ export const useNavigationStore = defineStore("navigationStore", {
       // { name: "About", id: "about" },
       { name: "Examples", id: "examples" },
       { name: "Performance", id: "performance" },
+      { name: "AI Ready", id: "ai-ready" },
       { name: "Playground", id: "playground" },
       // { name: "Support", id: "support" },
       { name: "Contact", id: "contact" },
