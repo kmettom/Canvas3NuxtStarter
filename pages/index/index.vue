@@ -7,13 +7,13 @@
     >
       <SectionHero />
     </div>
-    <div
-      v-canvas3-scroll-action="setSectionActivationOptions('about', false)"
-      class="page-section"
-      data-nav-id="about"
-    >
-      <SectionAbout />
-    </div>
+    <!--    <div-->
+    <!--      v-canvas3-scroll-action="setSectionActivationOptions('about', false)"-->
+    <!--      class="page-section"-->
+    <!--      data-nav-id="about"-->
+    <!--    >-->
+    <!--      <SectionAbout />-->
+    <!--    </div>-->
     <div
       v-canvas3-scroll-action="setSectionActivationOptions('examples', false)"
       class="page-section"
